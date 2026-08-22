@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+: "${UXTCRR:?Please set UXTCRR to the tcrr installation directory}"
+exec python3 -m tcrr.cli.train "$@"

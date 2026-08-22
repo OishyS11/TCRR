@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use TCRR in your research, please cite the software and the associated paper when available."
+title: "TCRR"
+type: software
+version: 1.0.0
+date-released: 2026-08-15
+authors:
+  - name: "TCRR contributors"
+repository-code: "https://code.umd.edu/dspcad/packages/tcrr-dev"
+license: "LicenseRef-DSPCAD"

@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# DSPCAD Framework package variable
+: "${UXTCRR:?Please set UXTCRR to the tcrr installation directory}"
+
+export PYTHONPATH="$UXTCRR/src:${PYTHONPATH:-}"
+
+usage() {
+  cat <<'EOF'
+tcrrget: copy tcrr demos into your current working directory (or --dest).
+
+Usage:
+  tcrrget --list
+  tcrrget <demo-name> [--dest <dir>]
+
+Notes:
+- Do NOT run demos from the tcrr installation directory.
+- Use tcrrget to make your own copy, then run/edit your copy.
+
+EOF
+}
+
+list_demos() {
+  (cd "$UXTCRR/demo" && find . -maxdepth 1 -mindepth 1 -type d -printf '%f\n' | sort)
+}
+
+dest="."
+demo=""
+
+if [[ $# -eq 0 ]]; then
+  usage; exit 1
+fi
+
+if [[ "${1:-}" == "--list" ]]; then
+  list_demos
+  exit 0
+fi
+
+demo="$1"; shift
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --dest)
+      dest="$2"; shift 2;;
+    -h|--help)
+      usage; exit 0;;
+    *)
+      echo "Unknown arg: $1" >&2
+      usage; exit 2;;
+  esac
+done
+
+src="$UXTCRR/demo/$demo"
+if [[ ! -d "$src" ]]; then
+  echo "Demo not found: $demo" >&2
+  echo "Available demos:" >&2
+  list_demos >&2
+  exit 3
+fi
+
+mkdir -p "$dest"
+target="$dest/$demo"
+if [[ -e "$target" ]]; then
+  echo "Target already exists: $target" >&2
+  exit 4
+fi
+
+cp -R "$src" "$target"
+echo "Copied demo to: $target"
+echo "Next: cd \"$target\" && ./run_demo.sh"
+

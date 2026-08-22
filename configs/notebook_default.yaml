@@ -1,0 +1,34 @@
+# TCRR reference configuration.
+#
+# These values reproduce the exact defaults executed in the final
+# Final_Code_TCRR.ipynb notebook (agglomerative / AGM pipeline). Use this as the
+# canonical baseline; the per-method files inherit these values and change only
+# the `method` (and HDBSCAN adds its sweep parameters).
+#
+# Usage:
+#   tcrr_train --csv cir.csv --config configs/notebook_default.yaml \
+#       --model-out results/tcrr_agm.joblib --metrics-out results/metrics.json
+#
+# Any explicit CLI flag overrides the value set here.
+
+method: agglomerative
+
+# Data preparation
+seq_length: 40        # window length W; target is the next CIR row
+test_size: 0.40       # held-out test fraction (time-ordered split)
+val_size: 0.30        # validation fraction of the training windows
+snr_db: 0.0           # AWGN SNR in dB for the noisy evaluation branch
+noise_seed: 123       # RNG seed for reproducible AWGN
+
+# Cluster-count search (validation-selected)
+cluster_min: 2
+cluster_max: 10
+
+# Random-forest regressor (one per tap cluster)
+rf_n_estimators: 800
+rf_max_depth: 18
+rf_min_samples_leaf: 5
+rf_min_samples_split: 30
+rf_max_features: 0.5
+rf_random_state: 42
+rf_n_jobs: -1

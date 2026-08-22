@@ -1,0 +1,25 @@
+# TCRR preset: HDBSCAN clustering (requires the optional dependency).
+#   pip install -e '.[hdbscan]'
+#
+# HDBSCAN does not use the cluster_min/cluster_max search; instead it sweeps the
+# (min_cluster_size, min_samples) grid below and selects by validation RMSE.
+method: hdbscan
+
+seq_length: 40
+test_size: 0.40
+val_size: 0.30
+snr_db: 0.0
+noise_seed: 123
+
+# HDBSCAN tap-clustering sweep (validation-selected)
+hdbscan_min_cluster_sizes: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+hdbscan_min_samples: [null, 2, 3, 5, 8]
+hdbscan_pca_dim: 50
+
+rf_n_estimators: 800
+rf_max_depth: 18
+rf_min_samples_leaf: 5
+rf_min_samples_split: 30
+rf_max_features: 0.5
+rf_random_state: 42
+rf_n_jobs: -1

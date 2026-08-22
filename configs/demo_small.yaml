@@ -1,0 +1,20 @@
+# Fast configuration for the synthetic demo dataset (demo/tcrr_basic).
+# Small windows and a light forest so the whole pipeline runs in seconds.
+method: agglomerative
+
+seq_length: 20
+test_size: 0.40
+val_size: 0.30
+snr_db: 0.0
+noise_seed: 123
+
+cluster_min: 2
+cluster_max: 4
+
+rf_n_estimators: 30
+rf_max_depth: 8
+rf_min_samples_leaf: 1
+rf_min_samples_split: 2
+rf_max_features: 0.5
+rf_random_state: 42
+rf_n_jobs: -1

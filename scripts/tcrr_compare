@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+: "${UXTCRR:?Please set UXTCRR to the tcrr installation directory}"
+export PYTHONPATH="$UXTCRR/src:${PYTHONPATH:-}"
+exec python3 -m tcrr.cli.compare "$@"

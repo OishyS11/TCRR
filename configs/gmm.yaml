@@ -1,0 +1,20 @@
+# TCRR preset: gmm clustering with the final-notebook defaults.
+# Same hyper-parameters as configs/notebook_default.yaml; only the method differs.
+method: gmm
+
+seq_length: 40
+test_size: 0.40
+val_size: 0.30
+snr_db: 0.0
+noise_seed: 123
+
+cluster_min: 2
+cluster_max: 10
+
+rf_n_estimators: 800
+rf_max_depth: 18
+rf_min_samples_leaf: 5
+rf_min_samples_split: 30
+rf_max_features: 0.5
+rf_random_state: 42
+rf_n_jobs: -1
